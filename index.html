@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Regime-Wise Killing Rate: Awami League vs. Interim Government</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --ink:#20242b;
+    --paper:#ffffff;
+    --rule:#dfe1e6;
+    --slate:#46516b;
+    --slate-dim:#a4acbd;
+    --rust:#b3541e;
+    --rust-dim:#dcae8d;
+    --teal:#0f6f64;
+    --muted:#686f7a;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    padding:18px 26px 14px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .wrap{
+    max-width:1000px;
+    width:100%;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    min-height:0;
+  }
+  .masthead{
+    border-bottom:3px double var(--ink);
+    padding-bottom:8px;
+    margin-bottom:14px;
+    flex:0 0 auto;
+  }
+  .eyebrow{
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--rust);
+    margin-bottom:4px;
+    font-weight:600;
+  }
+  h1{
+    font-size:22px;
+    margin:0;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .dek{
+    margin:5px 0 0;
+    font-size:12px;
+    color:#434851;
+    max-width:760px;
+  }
+  .kpi-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    margin-bottom:16px;
+    flex:0 0 auto;
+  }
+  .kpi{
+    flex:1 1 210px;
+    min-width:180px;
+    border-left:3px solid var(--ink);
+    padding-left:14px;
+  }
+  .kpi .eyebrow{
+    font-size:10px;
+    color:var(--muted);
+    font-weight:600;
+  }
+  .kpi .value{
+    font-size:26px;
+    line-height:1;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .kpi .sub{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+  .kpi.slate{border-left-color:var(--slate);}
+  .kpi.rust{border-left-color:var(--rust);}
+  .kpi.teal{border-left-color:var(--teal);}
+
+  .grid{
+    display:flex;
+    gap:20px;
+    flex:1 1 auto;
+    min-height:0;
+  }
+  .col{
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+  }
+  .col.main{ flex:1.4 1 0; }
+  .col.side{ flex:1 1 0; }
+
+  .chart-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:4px;
+    flex:0 0 auto;
+  }
+  .chart-head h2{
+    font-size:13px;
+    margin:0;
+    font-weight:700;
+  }
+  .chart-head span{
+    font-size:10px;
+    color:var(--muted);
+  }
+  .chart-box{
+    width:100%;
+    flex:1 1 auto;
+    min-height:0;
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:10px 14px 4px;
+  }
+  .chart-box canvas{
+    max-height:100%;
+  }
+  .note{
+    font-size:10.5px;
+    color:var(--muted);
+    line-height:1.4;
+    margin-top:8px;
+    flex:0 0 auto;
+  }
+  .footer{
+    margin-top:10px;
+    padding-top:6px;
+    border-top:1px solid var(--rule);
+    font-size:10px;
+    color:#7c8189;
+    flex:0 0 auto;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">Border Incident Database &nbsp;&middot;&nbsp; Regime Comparison</div>
+    <h1>A Change of Government, Not a Change at the Border</h1>
+    <p class="dek">Annual killing rates before and after Bangladesh's August 2024 transition, based on 261 case-level fatality records, 2015&ndash;2025.</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi slate">
+      <div class="eyebrow">Awami League Avg (2015&ndash;23)</div>
+      <div class="value">23 / yr</div>
+      <div class="sub">210 killed over 9 full years</div>
+    </div>
+    <div class="kpi rust">
+      <div class="eyebrow">Final Awami League Years (2019&ndash;23)</div>
+      <div class="value">28 / yr</div>
+      <div class="sub">139 killed, last 5 years in power</div>
+    </div>
+    <div class="kpi teal">
+      <div class="eyebrow">Interim Government (2025)</div>
+      <div class="value">27 / yr</div>
+      <div class="sub">first full year under Yunus admin.</div>
+    </div>
+    <div class="kpi slate">
+      <div class="eyebrow">vs. 9-Yr Awami League Average</div>
+      <div class="value">+16%</div>
+      <div class="sub">2025 rate above long-run average</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col main">
+      <div class="chart-head">
+        <h2>Average Annual Killings by Period</h2>
+        <span>persons per year</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="rateChart"></canvas>
+      </div>
+    </div>
+    <div class="col side">
+      <div class="chart-head">
+        <h2>Method of Killing, by Era</h2>
+        <span>share of fatalities</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="methodChart"></canvas>
+      </div>
+      <p class="note">The transition year, 2024 (24 killed), is excluded from the averages above because the database records only the year, not the date, of each death &mdash; so cases cannot be split between the two governments.</p>
+    </div>
+  </div>
+
+  <div class="footer">Source: Odhikar case-level killing database, 2015&ndash;2025. Awami League government: 6 January 2009 &ndash; 5 August 2024. Interim Government: 8 August 2024 &ndash; February 2026.</div>
+</div>
+
+<script>
+const rctx = document.getElementById('rateChart').getContext('2d');
+new Chart(rctx, {
+  type: 'bar',
+  data: {
+    labels: ['Awami League\n(2015\u201323, 9-yr avg)', 'Final Awami League Years\n(2019\u201323 avg)', 'Interim Government\n(2025)'],
+    datasets: [{
+      label: 'Avg. killed per year',
+      data: [23.3, 27.8, 27],
+      backgroundColor: ['#46516b', '#b3541e', '#0f6f64'],
+      borderRadius: 2,
+      maxBarThickness: 70
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: {
+        backgroundColor: '#ffffff', titleColor: '#20242b', bodyColor: '#20242b',
+        borderColor: '#20242b', borderWidth: 1,
+        titleFont: { family: 'Lora', weight: 'bold' }, bodyFont: { family: 'Lora' }, padding: 10
+      }
+    },
+    scales: {
+      x: { grid: { display:false }, ticks: { font: { family:'Lora', size: 11.5 }, color:'#20242b' } },
+      y: { beginAtZero:true, grid: { color:'#dfe1e6' }, ticks: { font:{ family:'Lora', size:12 }, color:'#20242b' } }
+    }
+  }
+});
+
+const mctx = document.getElementById('methodChart').getContext('2d');
+new Chart(mctx, {
+  type: 'bar',
+  data: {
+    labels: ['Awami League era\n(2015\u201323)', 'Interim Government\n(2025)'],
+    datasets: [
+      { label: 'Shot', data: [85, 82], backgroundColor: '#46516b', stack: 's' },
+      { label: 'Tortured', data: [12, 19], backgroundColor: '#b3541e', stack: 's' }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { font: { family:'Lora', size: 11 }, color:'#20242b' } },
+      tooltip: {
+        backgroundColor: '#ffffff', titleColor: '#20242b', bodyColor: '#20242b',
+        borderColor: '#20242b', borderWidth: 1,
+        titleFont: { family: 'Lora', weight: 'bold' }, bodyFont: { family: 'Lora' }, padding: 10,
+        callbacks: { label: (c) => c.dataset.label + ': ' + c.parsed.y + '%' }
+      }
+    },
+    scales: {
+      x: { stacked: true, grid: { display:false }, ticks: { font: { family:'Lora', size: 11.5 }, color:'#20242b' } },
+      y: { stacked: true, beginAtZero:true, max: 100, grid: { color:'#dfe1e6' }, ticks: { font:{ family:'Lora', size:11 }, color:'#20242b', callback:(v)=>v+'%' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
